@@ -1,13 +1,6 @@
-"use client";
-
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {
-  Card,
-  CardBody,
-  Button,
-  Chip,
-  Spinner,
-} from "@heroui/react";
+import { Card, CardBody, Button, Spinner } from "@heroui/react";
 import { CalendarDays, Shuffle, ChefHat, Clock } from "lucide-react";
 
 interface MealPlan {
@@ -24,7 +17,11 @@ interface MealPlan {
 const API = "http://localhost:8001";
 const DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
-export default function Home() {
+export const Route = createFileRoute("/")({
+  component: WeekPage,
+});
+
+function WeekPage() {
   const [plans, setPlans] = useState<MealPlan[]>([]);
   const [loading, setLoading] = useState(true);
 

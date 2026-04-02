@@ -1,20 +1,7 @@
-"use client";
-
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {
-  Card,
-  CardBody,
-  Button,
-  Input,
-  Checkbox,
-  Spinner,
-} from "@heroui/react";
-import {
-  ShoppingCart,
-  Plus,
-  Trash2,
-  Sparkles,
-} from "lucide-react";
+import { Card, CardBody, Button, Input, Checkbox, Spinner } from "@heroui/react";
+import { ShoppingCart, Plus, Trash2, Sparkles } from "lucide-react";
 
 interface ShoppingItem {
   id: number;
@@ -26,7 +13,11 @@ interface ShoppingItem {
 
 const API = "http://localhost:8001";
 
-export default function ShoppingPage() {
+export const Route = createFileRoute("/shopping")({
+  component: ShoppingPage,
+});
+
+function ShoppingPage() {
   const [items, setItems] = useState<ShoppingItem[]>([]);
   const [newItem, setNewItem] = useState("");
   const [loading, setLoading] = useState(true);
@@ -107,7 +98,6 @@ export default function ShoppingPage() {
         </div>
       </div>
 
-      {/* Add item */}
       <form onSubmit={addItem} className="flex gap-3 mb-6">
         <Input
           placeholder="Artikel hinzufügen..."
@@ -118,11 +108,7 @@ export default function ShoppingPage() {
             inputWrapper: "bg-gray-900 border-gray-700",
           }}
         />
-        <Button
-          type="submit"
-          color="warning"
-          isIconOnly
-        >
+        <Button type="submit" color="warning" isIconOnly>
           <Plus className="w-5 h-5" />
         </Button>
       </form>
@@ -134,10 +120,7 @@ export default function ShoppingPage() {
       ) : (
         <div className="space-y-2">
           {unchecked.map((item) => (
-            <Card
-              key={item.id}
-              className="bg-gray-900 border border-gray-800"
-            >
+            <Card key={item.id} className="bg-gray-900 border border-gray-800">
               <CardBody className="p-4 flex flex-row items-center gap-3">
                 <Checkbox
                   size="lg"
@@ -206,8 +189,7 @@ export default function ShoppingPage() {
               <p className="text-4xl mb-4">🛒</p>
               <p>Noch keine Einträge</p>
               <p className="text-sm mt-2">
-                Klick "Aus Plan" um automatisch eine Einkaufsliste zu
-                generieren
+                Klick "Aus Plan" um automatisch eine Einkaufsliste zu generieren
               </p>
             </div>
           )}

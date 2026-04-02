@@ -1,14 +1,6 @@
-"use client";
-
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {
-  Card,
-  CardBody,
-  Button,
-  Input,
-  Chip,
-  Spinner,
-} from "@heroui/react";
+import { Card, CardBody, Button, Input, Chip, Spinner } from "@heroui/react";
 import { BookOpen, Heart, Clock, Search, Plus, Users } from "lucide-react";
 
 interface Recipe {
@@ -26,7 +18,11 @@ interface Recipe {
 
 const API = "http://localhost:8001";
 
-export default function RecipesPage() {
+export const Route = createFileRoute("/recipes")({
+  component: RecipesPage,
+});
+
+function RecipesPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -65,7 +61,6 @@ export default function RecipesPage() {
         </Button>
       </div>
 
-      {/* Search */}
       <div className="flex gap-3 mb-6">
         <Input
           placeholder="Rezepte suchen..."
@@ -126,12 +121,7 @@ export default function RecipesPage() {
                     </Chip>
                   )}
                   {recipe.tags?.split(",").map((tag) => (
-                    <Chip
-                      key={tag}
-                      size="sm"
-                      variant="flat"
-                      color="warning"
-                    >
+                    <Chip key={tag} size="sm" variant="flat" color="warning">
                       {tag.trim()}
                     </Chip>
                   ))}
